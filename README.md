@@ -1,4 +1,4 @@
-# Sentinel
+# Hercules
 
 **An open-source cybersecurity monitoring suite for Linux.**
 
