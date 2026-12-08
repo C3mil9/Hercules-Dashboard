@@ -111,6 +111,8 @@ Suggestions and contributions are welcome as the project develops.
 
 To be determined.
 
+## Start Date Dec 8, 2026 
+
 ---
 
-**Sentinel — Monitor. Detect. Protect.**
+**Hercules — Monitor. Detect. Protect.**
