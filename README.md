@@ -1,65 +1,116 @@
-# FileIntegrity
+# Sentinel
 
-FileIntegrity is a planned macOS desktop app for reviewing changes in a local folder. It will save a **baseline** of relative file paths and SHA-256 hashes, then compare later snapshots against it to show which files were added, modified, or are missing.
+**An open-source cybersecurity monitoring suite for Linux.**
 
-**Project status** · Planning. The checklist below tracks the first release.
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Python](https://img.shields.io/badge/Python-3-blue)
+![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey)
 
-## Tech stack
+## Overview
 
-| Tool | Purpose |
-| --- | --- |
-| Python 3.15 | Application and file-checking logic |
-| PySide6 Qt Widgets | Folder picker, controls, and findings table |
-| `pathlib` and `hashlib` | Folder traversal and SHA-256 file hashes |
-| SQLite via `sqlite3` | Baselines and check history |
-| `json` and `unittest` | Report export and automated tests |
-| PyInstaller | macOS app bundle |
+Sentinel is a planned desktop cybersecurity application for Fedora Linux that brings system monitoring, network analysis, file integrity verification, and suspicious activity detection into a centralized graphical interface.
 
-## Development setup
+## Planned Features
 
-Install Python 3.15 and run these commands from the repository root on macOS.
+- Real-time network traffic monitoring and authorized device discovery
+- Packet capture and protocol analysis
+- CPU, RAM, and process monitoring
+- SHA-256 file integrity verification
+- Authentication log analysis and security alerts
+- System vulnerability and configuration auditing
+- Searchable security event database
+- Interactive security dashboard
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install PySide6
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| PySide6 | Desktop GUI |
+| Qt Designer | Visual GUI design |
+| PyQtGraph | Real-time visualization |
+| Scapy | Network packet analysis |
+| psutil | System monitoring |
+| hashlib | Cryptographic hashing |
+| SQLite | Security event storage |
+| systemd Journal | Linux log analysis |
+| Pytest | Automated testing |
+| Git | Version control |
+| RPM | Fedora distribution |
+
+## Proposed Project Structure
+
+```text
+Sentinel/
+├── sentinel/
+│   ├── main.py
+│   ├── gui/
+│   ├── network/
+│   ├── monitoring/
+│   ├── integrity/
+│   ├── detection/
+│   ├── database/
+│   └── utils/
+├── assets/
+├── tests/
+├── docs/
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-Activate the virtual environment again when you start a new terminal session.
+## Development Roadmap
 
-## Roadmap
+### Phase 1 — Foundation
+- [ ] Set up Python virtual environment and Git repository
+- [ ] Establish project architecture
+- [ ] Create main application window and navigation
 
-- [ ] Create `main.py` with a **Pick Folder** button that displays the selected path.
-- [ ] Add **Save Baseline**, **Run Check**, and a findings table. Use sample results to test the interface.
-- [ ] Implement `snapshot_folder()` and `compare_snapshots()` in `integrity.py`. Hash regular files, skip symbolic links, and mark checks with read errors as incomplete.
-- [ ] Connect the checker to the interface. Use a `QThread` worker for progress and cancellation.
-- [ ] Store baselines and results in a local SQLite database. Add a history view and JSON export for a selected run.
-- [ ] Test the checker and verify the complete workflow from the packaged macOS app.
+### Phase 2 — System Monitoring
+- [ ] CPU and memory monitoring
+- [ ] Process monitoring
+- [ ] Real-time graphs
 
-## Run, test, and package
+### Phase 3 — Network Security
+- [ ] Authorized packet capture and device discovery
+- [ ] Protocol analysis and traffic visualization
 
-Use these commands as you implement each part of the app. Run them from the repository root with the virtual environment active.
+### Phase 4 — Threat Detection
+- [ ] File integrity monitoring
+- [ ] Authentication log analysis
+- [ ] Rule-based suspicious activity detection and alerts
 
-```bash
-# Run the GUI once main.py exists
-python -m main
+### Phase 5 — Data Management
+- [ ] SQLite integration
+- [ ] Searchable security event history
+- [ ] Report exporting
 
-# Run the automated tests once the tests directory exists
-python -m unittest discover -s tests
-```
+### Phase 6 — Release
+- [ ] Automated testing and bug fixes
+- [ ] Documentation and screenshots
+- [ ] Fedora RPM packaging
+- [ ] Sentinel v1.0 release
 
-Build the working app on macOS with PyInstaller.
+## Installation
 
-```bash
-python -m pip install PyInstaller
-pyinstaller --windowed --name FileIntegrity "$PWD/main.py"
-```
+Installation instructions will be added when the initial development release is ready.
 
-Open `dist/FileIntegrity.app` in Finder. To verify the release, save a baseline in a test folder with two files. Edit one, remove the other, and add a new file. The check should report one **Added**, one **Modified**, and one **Missing** result. Restart the app, reopen that run from history, and confirm the JSON export matches the findings.
+## Project Objectives
 
-## Learning resources
+Learn practical Python, software engineering, defensive cybersecurity, network programming, Linux administration, GUI development, databases, and cryptography by building a functional portfolio project.
 
-- [Python tutorial](https://docs.python.org/3/tutorial/)
-- [PySide6 getting started guide](https://doc.qt.io/qtforpython-6/gettingstarted.html)
-- [Python SQLite tutorial](https://docs.python.org/3/library/sqlite3.html#tutorial)
-- [PyInstaller usage guide](https://pyinstaller.org/en/stable/usage.html)
+## Security and Ethical Use
+
+Sentinel is intended for defensive security and authorized system and network monitoring. It is not a replacement for antivirus software or a firewall. Use least-privilege access, avoid collecting unnecessary sensitive data, and monitor only systems and networks you own or have permission to monitor.
+
+## Contributing
+
+Suggestions and contributions are welcome as the project develops.
+
+## License
+
+To be determined.
+
+---
+
+**Sentinel — Monitor. Detect. Protect.**
